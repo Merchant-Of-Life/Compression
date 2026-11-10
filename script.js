@@ -2,10 +2,10 @@ const imageinput = document.getElementById('imageinput');
 const fileinfo = document.getElementById('fileinfo');
 const preview = document.getElementById('preview');
 
-const qualitySlide= doucment.getElementById('quilitySlider');
-const qualityValue= doument.getElementById('qualityValue');
+const qualitySlider= document.getElementById('qualitySlider');
+const qualityValue= document.getElementById('qualityValue');
 
-const compressbtn = document.getElementById('compressbtn');
+const compressBtn = document.getElementById('compressBtn');
 const compressedPreview = document.getElementById('compressedPreview');
 const compressedInfo = document.getElementById('compressedInfo');
 
@@ -15,25 +15,25 @@ imageinput.addEventListener('change', function () {
     preview.src = URL.createObjectURL(file);
     preview.style.display = "block";
 });
-    qualitySlide.addEventListener('input', function () {
-    qualityValue.innerText = qualitySlide.value;
+    qualitySlider.addEventListener('input', function () {
+    qualityValue.innerText = qualitySlider.value;
 });
-compressbtn.addEventListener('click', function () {
+compressBtn.addEventListener('click', function () {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     
     canvas.width = preview.naturalWidth;
-    canvas.height = preview.naturalheight;
+    canvas.height = preview.naturalHeight;
     ctx.drawImage(preview, 0, 0);
 
-    const quality = qualitySlide.value /100;
+    const quality = qualitySlider.value /100;
 
-    canvas,toblob(function (blob) {
+    canvas.toBlob(function (blob) {
         compressedPreview.src = URL.createObjectURL(blob);
         compressedPreview.style.display = 'block';
 
     const newSizeKB = Math.round(blob.size / 1024);
     
-    compressedInfo.innerText = "compressed Size: " + newSizeKB + " KB (" + qualitySlide.value + "% Quality)";
+    compressedInfo.innerText = "compressed Size: " + newSizeKB + " KB (" + qualitySlider.value + "% Quality)";
     }, 'image/jpeg', quality);
 });
